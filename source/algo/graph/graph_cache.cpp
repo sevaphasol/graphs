@@ -1,5 +1,3 @@
-#pragma once
-
 #include "graph_cache.hpp"
 
 namespace algo {

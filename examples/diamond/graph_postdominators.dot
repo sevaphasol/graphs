@@ -1,0 +1,13 @@
+digraph "graph" {
+1;
+2;
+3;
+4;
+Start;
+End;
+1 -> Start;
+4 -> 3;
+4 -> 2;
+4 -> 1;
+End -> 4;
+}
