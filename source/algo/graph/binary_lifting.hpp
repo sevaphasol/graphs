@@ -18,11 +18,15 @@ class BinaryLifting {
  public:
   BinaryLifting(size_t n_vertices, Node root);
 
-  void AddTreeNode(Node v, Node parent);
+  void
+  AddTreeNode(Node v, Node parent);
 
-  Node Lift(Node v, size_t distance) const;
-  Node LCA(Node u, Node v) const;
-  Node LCA(std::span<const Node> nodes) const;
+  Node
+  Lift(Node v, size_t distance) const;
+  Node
+  LCA(Node u, Node v) const;
+  Node
+  LCA(std::span<const Node> nodes) const;
 
  private:
   size_t n_levels_;

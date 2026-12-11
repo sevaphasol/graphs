@@ -21,7 +21,8 @@ BinaryLifting::BinaryLifting(size_t n_vertices, Node root) {
   }
 }
 
-void BinaryLifting::AddTreeNode(Node v, Node parent) {
+void
+BinaryLifting::AddTreeNode(Node v, Node parent) {
   depth_[v] = depth_[parent] + 1;
   up_[v][0] = parent;
 
@@ -30,7 +31,8 @@ void BinaryLifting::AddTreeNode(Node v, Node parent) {
   }
 }
 
-Node BinaryLifting::Lift(Node v, size_t distance) const {
+Node
+BinaryLifting::Lift(Node v, size_t distance) const {
   for (size_t k = 0; k < n_levels_; ++k) {
     if (((distance >> k) & 1) != 0) {
       v = up_[v][k];
@@ -40,7 +42,8 @@ Node BinaryLifting::Lift(Node v, size_t distance) const {
   return v;
 }
 
-Node BinaryLifting::LCA(Node u, Node v) const {
+Node
+BinaryLifting::LCA(Node u, Node v) const {
   if (depth_[u] < depth_[v]) {
     std::swap(u, v);
   }
@@ -65,7 +68,8 @@ Node BinaryLifting::LCA(Node u, Node v) const {
   return up_[u][0];
 }
 
-Node BinaryLifting::LCA(std::span<const Node> nodes) const {
+Node
+BinaryLifting::LCA(std::span<const Node> nodes) const {
   assert(!nodes.empty());
 
   Node lca = nodes.front();

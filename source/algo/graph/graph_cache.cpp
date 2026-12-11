@@ -4,37 +4,45 @@
 
 namespace algo {
 
-void GraphCache::Clear() {
+void
+GraphCache::Clear() {
   sinks_.clear();
   sources_.clear();
   toporder_.clear();
 }
 
-void GraphCache::Revalidate() {
+void
+GraphCache::Revalidate() {
   valid_ = true;
 }
 
-void GraphCache::Invalidate() {
+void
+GraphCache::Invalidate() {
   valid_ = false;
 }
 
-bool GraphCache::IsValid() {
+bool
+GraphCache::IsValid() {
   return valid_;
 }
 
-Sources GraphCache::GetSources() {
+Sources&
+GraphCache::GetSources() & {
   return sources_;
 }
 
-Sinks GraphCache::GetSinks() {
+Sinks&
+GraphCache::GetSinks() & {
   return sinks_;
 }
 
-TopoligcalOrder GraphCache::GetTopologicalOrder() {
+TopoligcalOrder&
+GraphCache::GetTopologicalOrder() & {
   return toporder_;
 }
 
-InDeg GraphCache::GetInDegTmpBuffer() {
+InDeg&
+GraphCache::GetInDegTmpBuffer() & {
   return indeg_tmp_buf_;
 }
 

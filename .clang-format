@@ -1,6 +1,7 @@
 BasedOnStyle: Google
 ---
 Language: Cpp
+AlwaysBreakAfterReturnType: All
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: false
 AllowShortLambdasOnASingleLine: Empty
