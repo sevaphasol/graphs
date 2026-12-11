@@ -99,24 +99,18 @@ DirectionalGraph::Reverse() const {
   return result;
 }
 
+template <typename Order>
 DirectionalGraph
-DirectionalGraph::GetDominatorTree() const {
-  ActualizeCache();
-
-  assert(IsDAG());
-  assert(GetSources().size() == 1);
-
-  Vertex root = cache_.GetSources().front();
-
-  DirectionalGraph reversed = Reverse();  // TODO: cache Reversed graph
-
+DirectionalGraph::BuildDominatorTree(
+    Vertex root, const std::vector<std::vector<Vertex>>& predecessors,
+    Order order) const {
   DirectionalGraph tree;
   tree.AddVerticesBatch(adj_.size());
 
   BinaryLifting lifting(adj_.size(), root);
 
-  for (const Vertex v : cache_.GetTopologicalOrder() | std::views::drop(1)) {
-    const Vertex parent = lifting.LCA(reversed.adj_[v]);
+  for (const Vertex v : order) {
+    const Vertex parent = lifting.LCA(predecessors[v]);
     tree.AddEdge(parent, v);
     lifting.AddTreeNode(v, parent);
   }
@@ -125,9 +119,29 @@ DirectionalGraph::GetDominatorTree() const {
 }
 
 DirectionalGraph
-DirectionalGraph::GetPostDominatorTree() const {
-  return Reverse().GetDominatorTree();  // TODO: cache Reversed graph
+DirectionalGraph::GetDominatorTree() const {
+  ActualizeCache();
+
+  assert(IsDAG());
+  assert(GetSources().size() == 1);
+
+  const DirectionalGraph reversed = Reverse();
+  return BuildDominatorTree(cache_.GetSources().front(), reversed.adj_,
+                            cache_.GetTopologicalOrder() | std::views::drop(1));
 }
+
+DirectionalGraph
+DirectionalGraph::GetPostDominatorTree() const {
+  ActualizeCache();
+
+  assert(IsDAG());
+  assert(GetSinks().size() == 1);
+
+  return BuildDominatorTree(
+      cache_.GetSinks().front(), adj_,
+      cache_.GetTopologicalOrder() | std::views::reverse | std::views::drop(1));
+}
+
 void
 DirectionalGraph::ActualizeCache() const {
   if (cache_.IsValid()) {

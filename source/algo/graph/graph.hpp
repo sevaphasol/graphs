@@ -43,6 +43,12 @@ class DirectionalGraph {
   Reverse() const;
 
  private:
+  template <typename Order>
+  DirectionalGraph
+  BuildDominatorTree(Vertex root,
+                     const std::vector<std::vector<Vertex>>& predecessors,
+                     Order order) const;
+
   void
   ActualizeCache() const;
   void
